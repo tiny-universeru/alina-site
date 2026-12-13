@@ -31,24 +31,12 @@
     <div class="container">
         <h2 class="section-title">✨ Фотохроника</h2>
         <div class="gallery">
-            <!-- 
-               ВАЖНО: Чтобы фото появились, просто добавь их в папку images.
-               Ниже пример того, как они будут выглядеть.
-               Ты можешь добавить столько блоков div class="photo-card", сколько у тебя фото,
-               или мы позже настроим автоматический вывод.
-            -->
-            
-            <!-- Пример карточки с фото (замени image.png на имя твоего файла) -->
-            <div class="photo-card">
-                <img src="images/alina1.jpg" alt="Момент из нашей вселенной">
-            </div>
-            
-            <!-- Если добавишь еще фото, просто скопируй этот блок и поменяй имя файла -->
-            <!-- 
-            <div class="photo-card">
-                <img src="images/alina2.jpg" alt="Еще один момент">
-            </div> 
-            -->
+       {% assign images = site.static_files | where_exp: "file", "file.path contains '/images/'" %}
+{% for image in images %}
+    <div class="photo-card">
+        <img src="{{ image.path }}" alt="Момент из нашей вселенной">
+    </div>
+{% endfor %}
 
         </div>
 
